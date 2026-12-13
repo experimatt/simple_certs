@@ -48,6 +48,10 @@ describe CertificateQuantity do
           expect { piece.split(invalid_amount) }.to raise_error(ActiveRecord::RecordInvalid)
           expect(quantities).to eq([ 100 ])
         end
+
+        it 'explains the allowed split range' do
+          expect { piece.split(invalid_amount) }.to raise_error(ActiveRecord::RecordInvalid, /between 1 and 99/)
+        end
       end
     end
 

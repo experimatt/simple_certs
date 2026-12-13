@@ -13,6 +13,11 @@ class CertificateQuantity < ApplicationRecord
         raise ActiveRecord::RecordInvalid, self
       end
 
+      unless quantity.between?(1, self.quantity - 1)
+        errors.add(:quantity, "split amount must be between 1 and #{self.quantity - 1}")
+        raise ActiveRecord::RecordInvalid, self
+      end
+
       self.class.create!(certificate: certificate, account: account, quantity: self.quantity - quantity, status: "active")
       update!(quantity: quantity)
 
