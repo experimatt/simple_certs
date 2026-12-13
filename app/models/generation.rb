@@ -8,7 +8,7 @@ class Generation < ApplicationRecord
 
   validates :start_date, presence: true
   validates :end_date, presence: true
-  validates :quantity, presence: true
+  validates :quantity, presence: true, numericality: { only_integer: true, greater_than: 0 }
 
   validate :start_date_is_less_than_end_date
   validate :start_date_is_not_in_the_future

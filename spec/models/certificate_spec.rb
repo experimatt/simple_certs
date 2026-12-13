@@ -52,4 +52,26 @@ describe Certificate do
       end
     end
   end
+
+  describe 'quantity' do
+    [ 1, 100 ].each do |valid_quantity|
+      context "when quantity is #{valid_quantity}" do
+        it 'has no quantity errors' do
+          certificate = Certificate.new(quantity: valid_quantity)
+          certificate.valid?
+          expect(certificate.errors[:quantity]).to be_empty
+        end
+      end
+    end
+
+    [ 0, -5, 1.5 ].each do |invalid_quantity|
+      context "when quantity is #{invalid_quantity}" do
+        it 'is not valid' do
+          certificate = Certificate.new(quantity: invalid_quantity)
+          certificate.valid?
+          expect(certificate.errors[:quantity]).to be_present
+        end
+      end
+    end
+  end
 end

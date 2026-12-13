@@ -236,4 +236,29 @@ describe Generation do
       end
     end
   end
+
+  describe 'quantity' do
+    subject { build(:generation, quantity: quantity) }
+
+    [ 1, 100 ].each do |valid_quantity|
+      context "when quantity is #{valid_quantity}" do
+        let(:quantity) { valid_quantity }
+
+        it 'is valid' do
+          expect(subject).to be_valid
+        end
+      end
+    end
+
+    [ 0, -5, 1.5 ].each do |invalid_quantity|
+      context "when quantity is #{invalid_quantity}" do
+        let(:quantity) { invalid_quantity }
+
+        it 'is not valid' do
+          expect(subject).not_to be_valid
+          expect(subject.errors[:quantity]).to be_present
+        end
+      end
+    end
+  end
 end
