@@ -3,6 +3,8 @@ class Certificate < ApplicationRecord
   belongs_to :generation
   has_many :certificate_quantities
 
+  validates :generation_id, uniqueness: { message: "already has a certificate" }
+
   before_save :assign_vintage_date
   before_save :assign_serial_number
   after_create :create_certificate_quantity

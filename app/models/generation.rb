@@ -16,6 +16,9 @@ class Generation < ApplicationRecord
   validate :dates_are_contiguous_with_previous_generation, on: :create
 
   def issue_certificate
+    # generations can only have one certificate, never replace an existing one
+    return if certificate.present?
+
     self.certificate = Certificate.new(
       quantity: self.quantity,
       generator: self.generator
