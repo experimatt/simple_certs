@@ -17,7 +17,9 @@ RSpec.describe 'CertificateQuantities', type: :request do
   let(:other_certificate) { other_generation.certificate }
   let(:certificate_quantity) { certificate.reload.certificate_quantities.first }
   let(:other_certificate_quantity) { other_certificate.reload.certificate_quantities.first }
-  let(:generation_in_transit) { create(:generation, generator: other_generator) }
+  let(:generation_in_transit) do
+    create(:generation, generator: other_generator, start_date: Date.new(2025, 2, 1), end_date: Date.new(2025, 2, 28))
+  end
   let(:certificate_in_transit) { generation_in_transit.certificate }
   let(:certificate_quantity_in_transit) { certificate_in_transit.certificate_quantities.first }
 
